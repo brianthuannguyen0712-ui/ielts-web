@@ -1,0 +1,550 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.65">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'Zapf Dingbats'}
+    span.s2 {font: 12.0px 'Lucida Grande'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;IELTS Writing AI Grader&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&amp;display=swap');</p>
+<p class="p2"><br></p>
+<p class="p1">* { margin: 0; padding: 0; box-sizing: border-box; }</p>
+<p class="p1">body {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 20px;</p>
+<p class="p1">}</p>
+<p class="p1">.container { max-width: 860px; margin: 0 auto; }</p>
+<p class="p2"><br></p>
+<p class="p1">.header {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 24px 0 16px;</p>
+<p class="p1">}</p>
+<p class="p1">.header h1 {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 26px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p1">.header p {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 300;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p1">.divider {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: linear-gradient(90deg, transparent, #38bdf8 30%, #38bdf8 70%, transparent);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>opacity: 0.3;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 16px 0 24px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.task-selector {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: center;</p>
+<p class="p1">}</p>
+<p class="p1">.task-btn {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1.5px solid rgba(56,189,248,0.35);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 8px 22px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: all 0.3s;</p>
+<p class="p1">}</p>
+<p class="p1">.task-btn.active, .task-btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: rgba(56,189,248,0.12);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-color: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #38bdf8;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.prompt-box {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: rgba(56,189,248,0.04);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid rgba(56,189,248,0.18);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 16px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.75);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.7;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p1">.prompt-box .label {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.4);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.essay-area {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: rgba(56,189,248,0.03);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1.5px solid rgba(56,189,248,0.25);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 16px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13.5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resize: vertical;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height: 200px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: border-color 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 6px;</p>
+<p class="p1">}</p>
+<p class="p1">.essay-area::placeholder { color: rgba(56,189,248,0.3); }</p>
+<p class="p1">.essay-area:focus { border-color: #38bdf8; }</p>
+<p class="p2"><br></p>
+<p class="p1">.meta-bar {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.45);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.submit-btn {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: rgba(56,189,248,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1.5px solid rgba(56,189,248,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: all 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 28px;</p>
+<p class="p1">}</p>
+<p class="p1">.submit-btn:hover:not(:disabled) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: rgba(56,189,248,0.18);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-color: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform: translateY(-1px);</p>
+<p class="p1">}</p>
+<p class="p1">.submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }</p>
+<p class="p2"><br></p>
+<p class="p1">.loading-bar { display: none; margin-bottom: 24px; }</p>
+<p class="p1">.loading-bar.show { display: block; }</p>
+<p class="p1">.loading-track {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: rgba(56,189,248,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 8px;</p>
+<p class="p1">}</p>
+<p class="p1">.loading-fill {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>animation: loadAnim 2.5s ease-in-out infinite;</p>
+<p class="p1">}</p>
+<p class="p1">@keyframes loadAnim {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>0% { width: 0%; margin-left: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>50% { width: 70%; margin-left: 15%; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>100% { width: 0%; margin-left: 100%; }</p>
+<p class="p1">}</p>
+<p class="p1">.loading-text {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>animation: pulse 1.5s infinite;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p1">@keyframes pulse { 0%,100%{opacity:0.5} 50%{opacity:1} }</p>
+<p class="p2"><br></p>
+<p class="p1">.results { display: none; animation: fadeIn 0.5s ease; }</p>
+<p class="p1">.results.show { display: block; }</p>
+<p class="p1">@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }</p>
+<p class="p2"><br></p>
+<p class="p1">.overall-band {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 28px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: rgba(56,189,248,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid rgba(56,189,248,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow: hidden;</p>
+<p class="p1">}</p>
+<p class="p1">.overall-band::before {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top: -40px; left: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform: translateX(-50%);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 200px; height: 200px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pointer-events: none;</p>
+<p class="p1">}</p>
+<p class="p1">.band-label {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p1">.band-score {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 64px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p1">.band-desc {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 300;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.criteria-grid {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid-template-columns: 1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 20px;</p>
+<p class="p1">}</p>
+<p class="p1">.criterion-card {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: rgba(56,189,248,0.04);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid rgba(56,189,248,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 16px;</p>
+<p class="p1">}</p>
+<p class="p1">.criterion-name {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: 1.5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.45);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p1">.criterion-score {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p1">.score-bar {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: rgba(56,189,248,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 8px;</p>
+<p class="p1">}</p>
+<p class="p1">.score-fill {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: width 1s ease;</p>
+<p class="p1">}</p>
+<p class="p1">.criterion-note {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 11.5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.6;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 300;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.feedback-section { margin-bottom: 18px; }</p>
+<p class="p1">.section-title {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: 2.5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.4);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-bottom: 1px solid rgba(56,189,248,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p1">.feedback-card {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: rgba(56,189,248,0.04);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid rgba(56,189,248,0.12);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-left: 3px solid rgba(56,189,248,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 0 12px 12px 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 14px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.8);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.7;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 300;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p1">.feedback-card.improve { border-left-color: rgba(56,189,248,0.3); }</p>
+<p class="p2"><br></p>
+<p class="p1">.reset-btn {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid rgba(56,189,248,0.25);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.55);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: all 0.3s;</p>
+<p class="p1">}</p>
+<p class="p1">.reset-btn:hover { border-color: rgba(56,189,248,0.5); color: #38bdf8; }</p>
+<p class="p2"><br></p>
+<p class="p1">.error-msg {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: rgba(56,189,248,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid rgba(56,189,248,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 14px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: rgba(56,189,248,0.7);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comfortaa', cursive;</p>
+<p class="p1">}</p>
+<p class="p1">.error-msg.show { display: block; }</p>
+<p class="p2"><br></p>
+<p class="p1">@media (max-width: 500px) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.criteria-grid { grid-template-columns: 1fr; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.band-score { font-size: 48px; }</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;<span class="s1">✦</span> IELTS Writing Studio&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;AI-powered band score analysis &amp; feedback&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="inputSection"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="task-selector"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="task-btn active" onclick="setTask(1, this)"&gt;Task 1&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="task-btn" onclick="setTask(2, this)"&gt;Task 2&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="prompt-box" id="promptBox"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="label"&gt;Your Task&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="promptText"&gt;The graph below shows the number of tourists visiting three different countries between 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;textarea class="essay-area" id="essayInput" placeholder="Write your response here... (minimum 150 words for Task 1, 250 for Task 2)" oninput="updateWordCount()"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="meta-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="wordCount"&gt;0 words&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="minWords"&gt;Minimum: 150 words&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="submit-btn" id="submitBtn" onclick="gradeEssay()"&gt;<span class="s1">✦</span> Analyse My Writing&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="loading-bar" id="loadingBar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="loading-track"&gt;&lt;div class="loading-fill"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="loading-text"&gt;AI examiner is reviewing your essay...&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="error-msg" id="errorMsg"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="results" id="resultsSection"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="overall-band"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="band-label"&gt;Overall Band Score&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="band-score" id="overallBand"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="band-desc" id="bandDesc"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="criteria-grid" id="criteriaGrid"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="feedback-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="section-title"&gt;Strengths&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="strengthsList"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="feedback-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="section-title"&gt;Areas for Improvement&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="improvementsList"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="feedback-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="section-title"&gt;Examiner's Summary&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="feedback-card" id="examinerSummary"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="reset-btn" onclick="resetForm()"&gt;<span class="s2">↩</span> Grade Another Essay&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">let currentTask = 1;</p>
+<p class="p1">const prompts = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>1: "The graph below shows the number of tourists visiting three different countries between 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>2: "Some people believe that technology has made our lives more complex and stressful. Others argue that technology has improved the quality of life. Discuss both views and give your own opinion."</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">function setTask(n, btn) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentTask = n;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.task-btn').forEach(b =&gt; b.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>btn.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('promptText').textContent = prompts[n];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('minWords').textContent = n === 1 ? 'Minimum: 150 words' : 'Minimum: 250 words';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateWordCount();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function updateWordCount() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const text = document.getElementById('essayInput').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const count = text ? text.split(/\s+/).length : 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('wordCount').textContent = count + ' words';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">async function gradeEssay() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const essay = document.getElementById('essayInput').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const wordCount = essay ? essay.split(/\s+/).length : 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const minWords = currentTask === 1 ? 100 : 150;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (wordCount &lt; minWords) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showError('Please write at least ' + minWords + ' words before submitting.');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>hideError();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('submitBtn').disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('loadingBar').classList.add('show');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const systemPrompt = `You are an expert IELTS examiner. Grade the following IELTS Writing Task ${currentTask} essay strictly and fairly using the official IELTS band descriptors (0-9 scale, 0.5 increments allowed).</p>
+<p class="p2"><br></p>
+<p class="p1">Return ONLY a valid JSON object with this exact structure (no markdown, no extra text):</p>
+<p class="p1">{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"overall": 6.5,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"ta": 6.5,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"cc": 6.5,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"lr": 6.5,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"gra": 6.5,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"ta_note": "Brief note on Task Achievement/Response (1-2 sentences)",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"cc_note": "Brief note on Coherence and Cohesion (1-2 sentences)",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"lr_note": "Brief note on Lexical Resource (1-2 sentences)",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"gra_note": "Brief note on Grammatical Range and Accuracy (1-2 sentences)",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"strengths": ["strength 1", "strength 2", "strength 3"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"improvements": ["improvement area 1", "improvement area 2", "improvement area 3"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"summary": "2-3 sentence overall examiner summary and key advice."</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">The task prompt was: "${prompts[currentTask]}"`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const response = await fetch("https://api.anthropic.com/v1/messages", {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>method: "POST",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>headers: { "Content-Type": "application/json" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>body: JSON.stringify({</p>
+<p class="p1"><span class="Apple-converted-space">        </span>model: "claude-sonnet-4-20250514",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>max_tokens: 1000,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>system: systemPrompt,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>messages: [{ role: "user", content: essay }]</p>
+<p class="p1"><span class="Apple-converted-space">      </span>})</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const data = await response.json();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const text = data.content.map(i =&gt; i.text || '').join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const clean = text.replace(/```json|```/g, '').trim();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const result = JSON.parse(clean);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('loadingBar').classList.remove('show');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderResults(result);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('loadingBar').classList.remove('show');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('submitBtn').disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showError('Unable to process. Please try again.');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function bandDescription(score) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (score &gt;= 9) return "Expert User";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (score &gt;= 8) return "Very Good User";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (score &gt;= 7) return "Good User";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (score &gt;= 6) return "Competent User";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (score &gt;= 5) return "Modest User";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (score &gt;= 4) return "Limited User";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return "Extremely Limited User";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderResults(r) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('overallBand').textContent = r.overall;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('bandDesc').textContent = bandDescription(r.overall);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const criteria = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ name: currentTask === 1 ? 'Task Achievement' : 'Task Response', score: r.ta, note: r.ta_note },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ name: 'Coherence &amp; Cohesion', score: r.cc, note: r.cc_note },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ name: 'Lexical Resource', score: r.lr, note: r.lr_note },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ name: 'Grammatical Range', score: r.gra, note: r.gra_note }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('criteriaGrid').innerHTML = criteria.map(c =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="criterion-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="criterion-name"&gt;${c.name}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="criterion-score"&gt;${c.score}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="score-bar"&gt;&lt;div class="score-fill" style="width:${(c.score/9)*100}%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="criterion-note"&gt;${c.note}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('strengthsList').innerHTML = (r.strengths || []).map(s =&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`&lt;div class="feedback-card strength"&gt;<span class="s2">✓</span> &amp;nbsp;${s}&lt;/div&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">  </span>).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('improvementsList').innerHTML = (r.improvements || []).map(i =&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`&lt;div class="feedback-card improve"&gt;<span class="s2">→</span> &amp;nbsp;${i}&lt;/div&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">  </span>).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('examinerSummary').textContent = r.summary;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('inputSection').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('resultsSection').classList.add('show');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function resetForm() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('resultsSection').classList.remove('show');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('inputSection').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('essayInput').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('wordCount').textContent = '0 words';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('submitBtn').disabled = false;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function showError(msg) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const el = document.getElementById('errorMsg');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.textContent = msg;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.classList.add('show');</p>
+<p class="p1">}</p>
+<p class="p1">function hideError() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('errorMsg').classList.remove('show');</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
